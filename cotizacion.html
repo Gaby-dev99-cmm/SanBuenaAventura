@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cotización - Servicios de Catering</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ESTILOS GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background-color: #f5f5f5; /* Fondo gris claro */
+            color: #422917;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        /* BARRA DE NAVEGACIÓN */
+        .navbar {
+            background: #a85e17; /* Color solicitado */
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 90px;
+            margin-right: 40px;
+            transition: transform 0.3s ease;
+            filter: brightness(0) invert(1);
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 5px;
+            position: relative;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .nav-links a:hover {
+            color: rgb(255, 223, 182);
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: rgb(255, 223, 182);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        /* ENCABEZADO CON POLARIZADO GRIS */
+        .header {
+            background: 
+                linear-gradient(rgba(80, 80, 80, 0.6), rgba(60, 60, 60, 0.7)), /* Polarizado gris */
+                url('https://i.pinimg.com/1200x/2a/a2/ee/2aa2ee75e9edfe4c9c619019cfea4535.jpg') center/cover no-repeat;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            letter-spacing: 2px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+        }
+        
+        /* CONTENIDO PRINCIPAL */
+        .quote-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px 50px;
+        }
+        
+        .quote-section {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-top: 5px solid #a85e17;
+        }
+        
+        .quote-section h2 {
+            color: #a85e17;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #a85e17;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        .quote-section p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .divider {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #a85e17, transparent);
+            margin: 40px 0;
+        }
+        
+        /* ESTILOS DE LISTAS */
+        .menu-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+        
+        .menu-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed #d4b896;
+            display: flex;
+            align-items: center;
+        }
+        
+        .menu-list li:before {
+            content: "•";
+            color: #a85e17;
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+        
+        .menu-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .sub-list {
+            list-style: none;
+            margin: 15px 0 15px 30px;
+        }
+        
+        .sub-list li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #d4b896;
+            display: flex;
+            align-items: center;
+        }
+        
+        .sub-list li:before {
+            content: "→";
+            color: #a85e17;
+            margin-right: 10px;
+        }
+        
+        /* SECCIONES CON IMÁGENES */
+        .section-with-image {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        .section-content {
+            flex: 1;
+        }
+        
+        .section-image-right {
+            width: 35%;
+            max-width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transition: all 0.4s ease;
+            border: 5px solid white;
+        }
+        
+        .section-image-right:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Galería de imágenes */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 40px 0;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            filter: brightness(0.9);
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+            filter: brightness(1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Información de precios */
+        .price-info {
+            background: linear-gradient(to right, #f5f5f5, #e6e6e6);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #a85e17;
+        }
+        
+        .price-info h3 {
+            color: #a85e17;
+            margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 1.6rem;
+        }
+        
+        .highlight {
+            background-color: #f5e9dc;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+            color: #a85e17;
+        }
+        
+        /* PIE DE PÁGINA */
+        .footer {
+            background: #a85e17;
+            color: white;
+            padding: 60px 5% 30px;
+            margin-top: 80px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-title:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: rgb(255, 223, 182);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .footer-logo {
+            height: 100px;
+            transition: transform 0.4s ease;
+            filter: brightness(0) invert(1);
+            margin-bottom: 15px;
+        }
+
+        .footer-logo:hover {
+            transform: scale(1.08);
+            opacity: 0.9;
+        }
+
+        .footer-contact p, .footer-info p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact p i, .footer-info p i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            min-width: 25px;
+            text-align: center;
+            color: rgb(255, 223, 182);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            background: rgb(255, 223, 182);
+            color: #a85e17;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .credits {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .footer-description {
+            margin: 10px 0 15px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            max-width: 300px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .quote-section h2 {
+                font-size: 1.9rem;
+            }
+            
+            .section-with-image {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .section-image-right {
+                width: 65%;
+                max-width: 280px;
+                margin: 20px auto;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .logo {
+                margin: 0 0 15px 0;
+                height: 80px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .nav-links li {
+                margin: 0 5px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+                padding: 0 15px;
+            }
+            
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+                gap: 30px;
+            }
+            
+            .footer-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-contact p, .footer-info p {
+                justify-content: center;
+            }
+
+            .footer-description {
+                max-width: 100%;
+                margin: 15px auto;
+            }
+            
+            .footer-logo {
+                height: 90px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <!-- BARRA DE NAVEGACIÓN -->
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="logo_2.png" alt="Logo Catering" class="logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        
+        <!-- ENCABEZADO CON POLARIZADO GRIS -->
+        <div class="header">
+            <h1>COTIZACIÓN DE SERVICIOS</h1>
+        </div>
+        
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="quote-container">
+            <section class="quote-section">
+                <h2>Nuestros Servicios de Catering</h2>
+                <p>Ofrecemos servicios de catering de alta calidad para todo tipo de eventos. A continuación encontrará nuestras opciones de menú y precios.</p>
+                
+                <!-- Galería de imágenes -->
+                <div class="image-gallery">
+                    <img src="cotizacion6.jpeg" alt="Buffet de comida" class="gallery-img">
+                    <img src="cotizacion4.jpeg" alt="Platos especiales" class="gallery-img">
+                    <img src="cotizacion5.jpeg" alt="Ambiente elegante" class="gallery-img">
+                </div>
+            </section>
+            
+            <section class="quote-section">
+                <h2>Opciones de Menú Principal</h2>
+                <p>Puede armar su menú eligiendo entre las siguientes opciones:</p>
+                <ul class="menu-list">
+                    <li>Pierno de Cerdo horneado con salsa morena</li>
+                    <li>Pierna de Cerdo en barbacoa</li>
+                    <li>Pollo horneado</li>
+                    <li>Pechugas rellenas de queso, jamón, espinaca con salsa blanca</li>
+                    <li>Filete de Pollo en salsa blanca</li>
+                </ul>
+                
+                <div class="section-with-image">
+                    <div class="section-content">
+                        <h3>Acompañado de:</h3>
+                        <ul class="menu-list">
+                            <li>Arroz o Puré de Papa</li>
+                            <li>
+                                Ensaladas:
+                                <ul class="sub-list">
+                                    <li>Escabeche</li>
+                                    <li>Rusa</li>
+                                    <li>Lechugas con aderezo</li>
+                                </ul>
+                            </li>
+                            <li>
+                                Bebidas:
+                                <ul class="sub-list">
+                                    <li>Rosa Jamaica</li>
+                                    <li>Horchata</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                    <img src="Lomo de cerdo con salsa glaseada.png" alt="Plato principal" class="section-image-right">
+                </div>
+            </section>
+            
+            <hr class="divider">
+            
+            <section class="quote-section">
+                <h2>Información de Servicio y Precios</h2>
+                <div class="section-with-image">
+                    <div class="section-content">
+                        <p>Servido tipo Buffet con la más alta calidad en ingredientes y preparación.</p>
+                        
+                        <div class="price-info">
+                            <h3>Precio por plato: Q80.00</h3>
+                            <p>Incluye servicio de 1 mesero por 5 horas</p>
+                        </div>
+                        
+                        <p>Aceptamos sugerencias al momento de tener preferencia por algún platillo en especial.</p>
+                        <p><span class="highlight">PRECIO SUJETO A CAMBIOS</span>, dependiendo el incremento en el mercado.</p>
+                        <p>Para confirmar su evento solicitamos anticipo del 80%.</p>
+                    </div>
+                    <img src="mesero3.jpeg" alt="Servicio buffet" class="section-image-right">
+                </div>
+                
+                <!-- Galería de imágenes adicional -->
+                <div class="image-gallery">
+                    <img src="cotizacion1.jpeg" alt="Evento elegante" class="gallery-img">
+                    <img src="cootizacio8.jpeg" alt="Preparación de alimentos" class="gallery-img">
+                    <img src="cotizacion10.jpeg" alt="Decoración de mesa" class="gallery-img">
+                </div>
+            </section>
+            
+            <section class="quote-section">
+                <h2>Información de Contacto y Pagos</h2>
+                <p>Esperamos poder servirle. Para más información, no dude en contactarnos:</p>
+                
+                <div class="section-with-image">
+                    <div class="section-content">
+                        <p><strong>Isabel Rostas de Cuque</strong></p>
+                        <p><i class="fas fa-phone"></i> Tel.: 4671-5865</p>
+                        
+                        <h3>Formas de pago:</h3>
+                        <p>Transferencia a la cuenta:</p>
+                        <ul class="menu-list">
+                            <li>Banco X No. 123456156</li>
+                            <li>Banco Y No. 1234567890</li>
+                        </ul>
+                    </div>
+                    <img src="cotizacion11.jpeg" alt="Contacto" class="section-image-right">
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <div class="footer-section">
+            <img src="logo_1.png" alt="Logo Catering" class="footer-logo">
+            <p class="footer-description">Ofrecemos los mejores servicios de catering para tus eventos especiales, con calidad y sabor inigualables.</p>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-section footer-contact">
+            <h3 class="footer-title">Contacto</h3>
+            <p><i class="fas fa-envelope"></i>Sanbuenaventura023@gmail.com</p>
+            <p><i class="fas fa-phone"></i> 4671-5665</p>
+            <p><i class="fas fa-map-marker-alt"></i>3ra avenida 1-83, zona 1 Boca del Monte</p>
+            <p><i class="fas fa-clock"></i> Lun-Dom: 8:00 AM - 8:00 PM</p>
+        </div>
+        
+        <div class="footer-section footer-info">
+            <h3 class="footer-title">Información</h3>
+            <p><i class="fas fa-users"></i> Creador: Andrea Rivas </p>
+            <!-- Diseñador principal -->
+            <p><i class="fas fa-paint-brush"></i> Diseñador: Kate Reynoso</p>
+            <!-- Especialidad culinaria -->
+          <p><i class="fas fa-graduation-cap"></i> Grado: C5- G5 </p>
+            <p><i class="fas fa-school"></i> Colegio Lehnsen</p>
+        </div>
+        
+        <div class="credits">
+            <p>&copy; 2023 Servicios de Catering - Buffet. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>

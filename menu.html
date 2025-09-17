@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Menú - Buffet</title>
+    
+    <!-- Importamos la fuente Poppins de Google Fonts para usarla en todo el sitio -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Importamos Font Awesome para los iconos de redes sociales y otros elementos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* 
+        ==========================================================================
+        ESTILOS GENERALES - Configuración base para toda la página
+        ==========================================================================
+        */
+        
+        /* Reset básico para eliminar márgenes y rellenos predeterminados del navegador */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Hace que el padding y border se incluyan en el ancho/alto total */
+        }
+        
+        /* Definición de variables CSS para colores y recursos reutilizables */
+        :root {
+            --imagen-fondo: url('https://i.pinimg.com/1200x/18/eb/2a/18eb2a1640d55b3e154728f41c9c0fc6.jpg'); /* Imagen de fondo para el encabezado */
+            --color-cafe-oscuro: #422917;       /* Color principal café oscuro */
+            --color-dorado: #e3ab7d;            /* Color dorado para acentos */
+            --color-cafe-medio: #a85e17;        /* Color café medio para elementos destacados */
+            --color-fondo: #f9f6f1;             /* Color de fondo de la página */
+        }
+        
+        /* Estilos generales del cuerpo de la página */
+        body {
+            background-color: var(--color-fondo);
+            color: var(--color-cafe-oscuro);
+            line-height: 1.6;                   /* Espaciado entre líneas para mejor legibilidad */
+            min-height: 100vh;                  /* Mínimo alto de viewport para que ocupe toda la pantalla */
+            display: flex;
+            flex-direction: column;             /* Diseño flexible en columna para estructura general */
+            font-family: 'Poppins', sans-serif; /* Tipografía principal para todo el sitio */
+        }
+        
+        /* Contenedor principal que crece para ocupar el espacio disponible */
+        .main-content {
+            flex: 1;
+        }
+        
+        /* 
+        ==========================================================================
+        BARRA DE NAVEGACIÓN - Menú superior de la página
+        ==========================================================================
+        */
+        
+        /* Contenedor principal de la barra de navegación */
+        .navbar {
+            background-color: var(--color-cafe-medio); /* Color de fondo café medio */
+            padding: 15px 5%;                         /* Espaciado interno: 15px arriba/abajo, 5% izquierda/derecha */
+            display: flex;
+            justify-content: space-between;           /* Distribuye el espacio entre logo y menú */
+            align-items: center;                      /* Centra verticalmente los elementos */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);  /* Sombra sutil para dar profundidad */
+        }
+        
+        /* Contenedor para el logo y su alineación */
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        /* Estilos específicos para el logo */
+        .logo {
+            height: 90px;                            /* Altura del logo */
+            margin-right: 50px;                      /* Espacio a la derecha para separar del menú */
+            filter: brightness(0) invert(1);         /* Filtro para convertir el logo a blanco */
+        }
+        
+        /* Lista de enlaces de navegación */
+        .nav-links {
+            display: flex;
+            list-style: none;                        /* Elimina los puntos de la lista */
+        }
+        
+        /* Elementos individuales del menú de navegación */
+        .nav-links li {
+            margin-left: 30px;                       /* Espacio entre elementos del menú */
+        }
+        
+        /* Estilos para los enlaces del menú */
+        .nav-links a {
+            color: white;                            /* Color del texto en blanco */
+            text-decoration: none;                   /* Elimina el subrayado predeterminado */
+            font-weight: 600;                        /* Grosor de fuente semi-negrita */
+            padding: 5px 0;                          /* Espaciado interno arriba/abajo */
+            position: relative;                      /* Posicionamiento para el pseudo-elemento */
+            transition: all 0.3s ease;               /* Transición suave para efectos hover */
+        }
+        
+        /* Efecto al pasar el cursor sobre los enlaces */
+        .nav-links a:hover {
+            color: #f1e8e0;                          /* Color más claro al hacer hover */
+        }
+        
+        /* Pseudoelemento para la línea decorativa bajo los enlaces */
+        .nav-links a:after {
+            content: '';                             /* Necesario para que se muestre */
+            position: absolute;
+            width: 0;                                /* Inicialmente invisible */
+            height: 2px;
+            background: white;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;                  /* Transición solo para el ancho */
+        }
+        
+        /* Efecto de expansión de la línea al hacer hover */
+        .nav-links a:hover:after {
+            width: 100%;                             /* La línea se expande al 100% */
+        }
+        
+        /* 
+        ==========================================================================
+        ENCABEZADO - Sección principal con imagen de fondo y texto
+        ==========================================================================
+        */
+        
+        /* Contenedor del encabezado con imagen de fondo */
+        .header {
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), /* Superposición oscura semitransparente */
+                var(--imagen-fondo) center/cover fixed no-repeat;        /* Imagen de fondo centrada y fija para efecto parallax */
+            height: 400px;                           /* Altura fija del encabezado */
+            display: flex;
+            align-items: center;                     /* Centrado vertical */
+            justify-content: center;                 /* Centrado horizontal */
+            margin-bottom: 40px;                     /* Espacio inferior para separar del contenido */
+            text-align: center;
+            padding: 0 20px;                         /* Espaciado lateral en móviles */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Capa semitransparente gris sobre la imagen de fondo */
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(128, 128, 128, 0.3);    /* Fondo gris semitransparente */
+            z-index: 1;                              /* Coloca esta capa sobre el fondo pero bajo el texto */
+        }
+        
+        /* Contenedor del contenido textual del encabezado */
+        .header-content {
+            position: relative;
+            z-index: 2;                              /* Asegura que el texto esté sobre la capa gris */
+        }
+        
+        /* Título principal del encabezado */
+        .header-content h1 {
+            color: white;
+            font-size: 4.5rem;                       /* Tamaño de fuente muy grande para impacto visual */
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7); /* Sombra de texto para mejor legibilidad sobre fondos variados */
+            letter-spacing: 2px;                     /* Espaciado entre letras para mejor apariencia */
+            margin-bottom: 20px;                     /* Espacio inferior para separar del párrafo */
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;               /* Texto en mayúsculas para mayor énfasis */
+        }
+        
+        /* Párrafo descriptivo del encabezado */
+        .header-content p {
+            color: var(--color-dorado);              /* Color dorado para contraste con el fondo */
+            font-size: 1.5rem;                       /* Tamaño de fuente grande pero menor que el título */
+            max-width: 700px;                        /* Ancho máximo para mejor legibilidad en pantallas grandes */
+            margin: 0 auto;                          /* Centrado horizontal */
+            font-weight: 500;
+        }
+        
+        /* 
+        ==========================================================================
+        CONTENIDO PRINCIPAL - Sección central con información del menú
+        ==========================================================================
+        */
+        
+        /* Contenedor principal del contenido del menú */
+        .menu-content {
+            max-width: 1200px;                       /* Ancho máximo para pantallas grandes */
+            margin: 40px auto;                       /* Centrado con espacio arriba/abajo */
+            padding: 0 20px;                         /* Espaciado lateral en móviles */
+        }
+        
+        /* Sección de bienvenida introductoria */
+        .welcome-section {
+            margin-bottom: 40px;                     /* Espacio inferior para separar de otros elementos */
+            text-align: center;
+        }
+        
+        /* Título de la sección de bienvenida */
+        .welcome-section h2 {
+            color: var(--color-cafe-oscuro);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-dorado); /* Línea decorativa inferior */
+            padding-bottom: 10px;                    /* Espacio entre texto y línea */
+            display: inline-block;                   /* Permite que el borde solo ocupe el ancho del texto */
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Párrafos de la sección de bienvenida */
+        .welcome-section p {
+            font-size: 1.1rem;
+            max-width: 900px;                        /* Ancho máximo para mejor legibilidad */
+            margin: 0 auto 20px;                     /* Centrado con espacio inferior */
+            text-align: justify;                     /* Texto justificado para apariencia formal */
+            color: var(--color-cafe-oscuro);
+        }
+        
+        /* Contenedor con grid para las categorías del menú */
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Grid responsive que se adapta al ancho */
+            gap: 30px;                               /* Espacio entre elementos del grid */
+            margin-top: 40px;                        /* Espacio superior para separar de la sección anterior */
+        }
+        
+        /* Tarjeta de categoría de menú (Carnes, Aves, Guarniciones) */
+        .menu-category {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;                     /* Esquinas redondeadas para suavizar el diseño */
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Sombra sutil para dar profundidad */
+            border-left: 4px solid var(--color-cafe-oscuro); /* Borde lateral como acento de color */
+        }
+        
+        /* Título de cada categoría de menú */
+        .menu-category h3 {
+            color: var(--color-cafe-oscuro);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-dorado); /* Línea decorativa inferior */
+            padding-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Contenedor de cada ítem del menú */
+        .menu-item {
+            margin-bottom: 15px;                     /* Espacio entre ítems del menú */
+        }
+        
+        /* Nombre del plato en el menú */
+        .menu-item h4 {
+            color: var(--color-cafe-oscuro);
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Descripción del plato en el menú */
+        .menu-item p {
+            color: #5a3923;                          /* Color café un poco más claro que el principal */
+            font-size: 1rem;
+        }
+        
+        /* Divisor decorativo entre secciones */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--color-dorado), transparent); /* Línea con degradado */
+            margin: 40px 0;                          /* Espacio arriba y abajo del divisor */
+        }
+        
+        /* 
+        ==========================================================================
+        SECCIÓN DE COTIZACIÓN - Área para solicitar presupuestos
+        ==========================================================================
+        */
+        
+        /* Contenedor de la sección de cotización */
+        .quote-section {
+            background-color: #f1e8e0;               /* Fondo claro para destacar la sección */
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            margin: 40px 0;                          /* Espacio arriba y abajo */
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+            border: 1px solid var(--color-dorado);   /* Borde del color dorado */
+        }
+        
+        /* Título de la sección de cotización */
+        .quote-section h3 {
+            color: var(--color-cafe-oscuro);
+            margin-bottom: 15px;
+            font-size: 2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Texto descriptivo de la sección de cotización */
+        .quote-section p {
+            color: var(--color-cafe-oscuro);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        /* 
+        ==========================================================================
+        BOTÓN DE COTIZACIÓN - Elemento interactivo para solicitar presupuesto
+        ==========================================================================
+        */
+        
+        /* Estilos base del botón de cotización */
+        .quote-button {
+            display: inline-block;
+            background-color: var(--color-dorado);   /* Fondo dorado */
+            color: var(--color-cafe-oscuro);         /* Texto en color café oscuro */
+            padding: 12px 30px;                      /* Espaciado interno generoso para buen tamaño */
+            border-radius: 30px;                     /* Bordes muy redondeados para forma ovalada */
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;               /* Transición suave para efectos hover */
+            border: 2px solid var(--color-dorado);   /* Borde del mismo color que el fondo */
+            margin-top: 10px;
+        }
+        
+        /* Efectos al pasar el cursor sobre el botón */
+        .quote-button:hover {
+            background-color: var(--color-cafe-oscuro); /* Fondo cambia a café oscuro */
+            color: var(--color-dorado);              /* Texto cambia a dorado */
+            transform: translateY(-3px);             /* Efecto de elevación sutil */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);  /* Sombra más pronunciada en hover */
+        }
+        
+        /* 
+        ==========================================================================
+        SECCIÓN DE REVISTA - Área para promocionar publicaciones
+        ==========================================================================
+        */
+        
+        /* Contenedor de la sección de revista */
+        .magazine-section {
+            margin: 60px 0;                          /* Espacio generoso arriba y abajo */
+            text-align: center;
+        }
+        
+        /* Título de la sección de revista */
+        .magazine-section h3 {
+            color: var(--color-cafe-medio);
+            margin-bottom: 40px;                     /* Espacio inferior generoso */
+            font-size: 2.5rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            position: relative;
+            padding-bottom: 15px;                    /* Espacio para la línea decorativa */
+        }
+        
+        /* Línea decorativa bajo el título */
+        .magazine-section h3:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 3px;
+            background: var(--color-dorado);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);             /* Centrado perfecto de la línea */
+        }
+        
+        /* Contenedor flexible para los artículos de revista */
+        .magazine-items {
+            display: flex;
+            justify-content: center;
+            gap: 40px;                               /* Espacio entre artículos */
+            flex-wrap: wrap;                         /* Permite que los artículos se envuelvan en móviles */
+        }
+        
+        /* Tarjeta de artículo de revista individual */
+        .magazine-item {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15); /* Sombra más pronunciada para efecto de elevación */
+            width: 350px;                            /* Ancho fijo para consistencia */
+            text-align: center;
+            transition: all 0.4s ease;               /* Transición suave para efectos hover */
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Efecto al pasar el cursor sobre los artículos de revista */
+        .magazine-item:hover {
+            transform: translateY(-10px);            /* Efecto de elevación más pronunciado */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); /* Sombra más intensa en hover */
+        }
+        
+        /* Título de cada artículo de revista */
+        .magazine-item h4 {
+            color: var(--color-cafe-oscuro);
+            margin: 20px 0 10px;                     /* Espacio arriba y abajo */
+            font-size: 1.4rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+        
+        /* Descripción de cada artículo de revista */
+        .magazine-item p {
+            color: #5a3923;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        
+        /* Contenedor para la imagen de la revista */
+        .magazine-placeholder {
+            width: 100%;
+            height: 220px;                           /* Altura fija para consistencia visual */
+            margin-bottom: 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);  /* Sombra para la imagen */
+            transition: all 0.3s ease;               /* Transición suave para efectos hover */
+            cursor: pointer;                         /* Indica que es clickeable */
+        }
+        
+        /* Efecto de zoom sutil en la imagen al pasar el cursor */
+        .magazine-item:hover .magazine-placeholder {
+            transform: scale(1.03);                  /* Zoom muy sutil */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25); /* Sombra más intensa en hover */
+        }
+        
+        /* Estilos para las imágenes dentro del contenedor */
+        .magazine-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;                       /* Ajuste de imagen para cubrir el contenedor sin distorsión */
+            transition: transform 0.3s ease;         /* Transición suave para efectos hover */
+        }
+        
+        /* Efecto al pasar el cursor sobre la imagen */
+        .magazine-placeholder:hover img {
+            transform: scale(1.05);                  /* Zoom sutil al hacer hover */
+        }
+        
+        /* Botón para ver más información sobre cada revista */
+        .magazine-button {
+            display: inline-block;
+            background-color: var(--color-cafe-medio);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        /* Efectos al pasar el cursor sobre el botón de revista */
+        .magazine-button:hover {
+            background-color: var(--color-cafe-oscuro);
+            transform: translateY(-2px);             /* Efecto de elevación sutil */
+        }
+        
+        /* 
+        ==========================================================================
+        MODAL/LIGHTBOX - Para visualizar imágenes ampliadas
+        ==========================================================================
+        */
+        
+        /* Contenedor del modal (oculto por defecto) */
+        .modal {
+            display: none;                           /* Oculto inicialmente */
+            position: fixed;
+            z-index: 1000;                           /* Por encima de todo */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);       /* Fondo oscuro semitransparente */
+            animation: fadeIn 0.3s ease;             /* Animación de aparición */
+        }
+        
+        /* Contenido del modal (la imagen) */
+        .modal-content {
+            display: block;
+            margin: auto;
+            max-width: 90%;
+            max-height: 80vh;
+            margin-top: 5vh;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.5);
+            animation: zoomIn 0.3s ease;             /* Animación de zoom al aparecer */
+        }
+        
+        /* Botón de cerrar (X) */
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        
+        /* Efecto hover para el botón de cerrar */
+        .close:hover,
+        .close:focus {
+            color: var(--color-dorado);
+            text-decoration: none;
+        }
+        
+        /* Animación de fade in para el modal */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Animación de zoom in para la imagen */
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        /* 
+        ==========================================================================
+        PIE DE PÁGINA - Información de contacto y enlaces
+        ==========================================================================
+        */
+        
+        /* Contenedor principal del footer */
+        .footer {
+            background: var(--color-cafe-medio);     /* Fondo café medio */
+            color: white;
+            padding: 40px 5% 30px;                   /* Espaciado interno: 40px arriba, 5% lados, 30px abajo */
+            margin-top: 80px;                        /* Espacio superior generoso para separar del contenido */
+            display: flex;
+            justify-content: space-between;          /* Distribuye el espacio entre columnas */
+            flex-wrap: wrap;                         /* Permite que las columnas se apilen en móviles */
+            gap: 40px;                               /* Espacio entre columnas */
+        }
+
+        /* Columnas individuales del footer */
+        .footer-section {
+            flex: 1;                                 /* Cada columna ocupa el mismo espacio */
+            min-width: 250px;                        /* Ancho mínimo para evitar que se estrechen demasiado */
+        }
+
+        /* Títulos de las secciones del footer */
+        .footer-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;                    /* Espacio para la línea decorativa */
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            color: var(--color-dorado);              /* Color dorado para los títulos */
+        }
+
+        /* Línea decorativa bajo los títulos del footer */
+        .footer-title:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--color-dorado);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        /* Logo en el footer */
+        .footer-logo {
+            height: 80px;
+            transition: transform 0.4s ease;         /* Transición suave para efecto hover */
+            margin-bottom: 15px;
+            filter: brightness(0) invert(1);         /* Filtro para logo blanco */
+        }
+
+        /* Efecto de escala sutil al pasar el cursor sobre el logo */
+        .footer-logo:hover {
+            transform: scale(1.08);                  /* Escala ligeramente el logo */
+            opacity: 0.9;                            /* Ligera transparencia al hacer hover */
+        }
+
+        /* Párrafos de información de contacto */
+        .footer-contact p, .footer-info p {
+            margin-bottom: 15px;                     /* Espacio entre líneas de información */
+            font-size: 1rem;
+            display: flex;
+            align-items: center;                     /* Alinea verticalmente icono y texto */
+        }
+
+        /* Iconos en la información de contacto */
+        .footer-contact p i, .footer-info p i {
+            margin-right: 12px;                      /* Espacio entre icono y texto */
+            font-size: 1.2rem;
+            min-width: 25px;                         /* Ancho mínimo para alineación consistente */
+            text-align: center;
+            color: var(--color-dorado);              /* Color dorado para los iconos */
+        }
+
+        /* Contenedor de iconos de redes sociales */
+        .social-icons {
+            display: flex;
+            gap: 15px;                               /* Espacio entre iconos */
+            margin-top: 20px;                        /* Espacio superior para separar de otros elementos */
+        }
+
+        /* Estilos base para los iconos sociales */
+        .social-icons a {
+            color: white;
+            font-size: 1.4rem;
+            transition: all 0.3s ease;               /* Transición suave para efectos hover */
+            background: rgba(227, 171, 125, 0.2);    /* Fondo semitransparente dorado */
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;                      /* Forma circular */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Efectos al pasar el cursor sobre iconos sociales */
+        .social-icons a:hover {
+            transform: translateY(-5px);             /* Efecto de elevación */
+            background: rgba(227, 171, 125, 0.3);    /* Fondo un poco más opaco */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);  /* Sombra sutil */
+        }
+
+        /* Sección de créditos y derechos de autor */
+        .credits {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(227, 171, 125, 0.3); /* Línea divisoria sutil */
+            font-size: 0.9rem;
+            opacity: 0.9;                            /* Transparencia ligera para menor énfasis */
+        }
+
+        /* Descripción breve en el footer */
+        .footer-description {
+            margin: 10px 0 15px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            max-width: 300px;                        /* Ancho máximo para mejor legibilidad */
+        }
+        
+        /* 
+        ==========================================================================
+        DISEÑO RESPONSIVE - Adaptaciones para diferentes tamaños de pantalla
+        ==========================================================================
+        */
+        
+        /* Media query para tablets y dispositivos móviles grandes */
+        @media (max-width: 768px) {
+            /* Ajuste de tamaño de fuente para el título del encabezado */
+            .header-content h1 {
+                font-size: 3rem;
+            }
+            
+            /* Ajuste de tamaño de fuente para el párrafo del encabezado */
+            .header-content p {
+                font-size: 1.2rem;
+            }
+            
+            /* Ajuste de tamaño de fuente para el título de bienvenida */
+            .welcome-section h2 {
+                font-size: 2rem;
+            }
+            
+            /* Cambio a diseño de columna para el footer en móviles */
+            .footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+                gap: 30px;
+            }
+            
+            /* Centrado de la línea decorativa en títulos del footer */
+            .footer-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            /* Reordenamiento de secciones en el footer para móviles */
+            .footer-contact, .footer-info {
+                order: -1;                           /* Coloca estas secciones antes que otras */
+            }
+            
+            /* Centrado de iconos sociales en móviles */
+            .social-icons {
+                justify-content: center;
+            }
+            
+            /* Centrado de información de contacto en móviles */
+            .footer-contact p, .footer-info p {
+                justify-content: center;
+            }
+
+            /* Ajuste de ancho máximo para la descripción en móviles */
+            .footer-description {
+                max-width: 100%;
+                margin: 15px auto;
+            }
+            
+            /* Ajuste del menú de navegación para móviles */
+            .nav-links {
+                flex-wrap: wrap;                     /* Permite que los elementos se envuelvan */
+                justify-content: center;
+            }
+            
+            /* Espaciado entre elementos del menú en móviles */
+            .nav-links li {
+                margin: 5px 15px;
+            }
+            
+            /* Ajuste del logo en móviles */
+            .logo {
+                margin-right: 0;
+                height: 70px;
+            }
+            
+            /* Cambio a una sola columna para las categorías de menú en móviles */
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            /* Ajuste de ancho para artículos de revista en móviles */
+            .magazine-item {
+                width: 100%;
+                max-width: 320px;
+            }
+            
+            /* Ajuste de altura para imágenes de revista en móviles */
+            .magazine-placeholder {
+                height: 200px;
+            }
+            
+            /* Ajuste del modal para móviles */
+            .modal-content {
+                max-width: 95%;
+                max-height: 85vh;
+            }
+            
+            /* Ajuste del botón cerrar para móviles */
+            .close {
+                top: 10px;
+                right: 20px;
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================================================== -->
+    <!-- CONTENIDO PRINCIPAL - Estructura principal de la página -->
+    <!-- ========================================================================== -->
+    <div class="main-content">
+        <!-- BARRA DE NAVEGACIÓN - Menú superior con logo y enlaces -->
+        <nav class="navbar">
+            <div class="logo-container">
+                <!-- Logo del restaurante - Se muestra en blanco gracias al filtro CSS -->
+                <img src="logo_2.png" alt="Logo Restaurante" class="logo">
+            </div>
+            <!-- Lista de enlaces de navegación -->
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="fformulario.html">Contacto</a></li>
+            </ul>
+        </nav>
+        
+        <!-- ENCABEZADO PRINCIPAL - Imagen de fondo con texto superpuesto -->
+        <div class="header">
+            <div class="header-content">
+                <!-- Título principal de la página -->
+                <h1>NUESTRO MENÚ</h1>
+                <!-- Subtítulo o descripción breve -->
+                <p>Bienvenidos a una experiencia culinaria única</p>
+            </div>
+        </div>
+        
+        <!-- CONTENEDOR DE CONTENIDO - Limita el ancho del contenido principal -->
+        <div class="menu-content">
+            <!-- SECCIÓN DE BIENVENIDA - Introducción al restaurante -->
+            <div class="welcome-section">
+                <h2>Bienvenidos a nuestro buffet</h2>
+                <!-- Párrafos descriptivos sobre el restaurante y su filosofía -->
+                <p>Aquí encontrará una experiencia llena de sabores irresistibles, donde cada platillo ha sido preparado con ingredientes frescos y de la mejor calidad. Nuestra propuesta culinaria variada, fresca y sabrosa hará que disfrute cada bocado como si fuera único, desde lo tradicional hasta la innovación; queremos que su visita sea un recorrido por lo rico, lo fresco y lo auténtico.</p>
+                
+                <p>Podrá armar tu propio menú eligiendo entre carnes jugosas y tiernas como nuestra pierna de cerdo inundada con salsa agridulce, la pierna de cordero en su jugo al cilantro o bien deleitarse con opciones más cremosas como las pechugas salteadas con salsa blanca o el filete de pollo en salsa blanca.</p>
+                
+                <p>Todo acompañado de guarniciones irresistibles como arroz o puré de papas, frescas ensaladas al horno, y para refrescar, bebidas tradicionales como aguas de Jamaica y horchata.</p>
+                
+                <p>Además, tu menú incluye pan, café, agua purificada, servicio de mesas y ambiente climatizado para que disfrutes tu experiencia con comodidad.</p>
+            </div>
+            
+            <!-- SECCIÓN DE ELEMENTOS DEL MENÚ - Categorías y platos -->
+            <div class="menu-items">
+                <!-- CATEGORÍA: CARNES - Primera categoría del menú -->
+                <div class="menu-category">
+                    <h3>Carnes</h3>
+                    <!-- Primer plato de la categoría -->
+                    <div class="menu-item">
+                        <h4>Pierna de Cerdo con Salsa Agridulce</h4>
+                        <p>Jugosa pierna de cerdo bañada en nuestra exclusiva salsa agridulce</p>
+                    </div>
+                    <!-- Segundo plato de la categoría -->
+                    <div class="menu-item">
+                        <h4>Pierna de Cordero al Cilantro</h4>
+                        <p>Tierna pierna de cordero cocinada lentamente con hierbas aromáticas</p>
+                    </div>
+                    <!-- Tercer plato de la categoría -->
+                    <div class="menu-item">
+                        <h4>Filete de Res con Salsa de Hongos</h4>
+                        <p>Filete jugoso acompañado de salsa cremosa de hongos silvestres</p>
+                    </div>
+                </div>
+                
+                <!-- CATEGORÍA: AVES - Segunda categoría del menú -->
+                <div class="menu-category">
+                    <h3>Aves</h3>
+                    <!-- Primer plato de la categoría -->
+                    <div class="menu-item">
+                        <h4>Pechugas Salteadas con Salsa Blanca</h4>
+                        <p>Pechugas de pollo en salsa blanca cremosa con hierbas finas</p>
+                    </div>
+                    <!-- Segundo plato de la categoría -->
+                    <div class="menu-item">
+                        <h4>Filete de Pollo en Salsa Blanca</h4>
+                        <p>Suaves filetes de pollo bañados en nuestra salsa blanca especial</p>
+                    </div>
+                    <!-- Tercer plato de la categoría -->
+                    <div class="menu-item">
+                        <h4>Pavo Horneado con Hierbas</h4>
+                        <p>Pavo horneado lentamente con una selección de hierbas aromáticas</p>
+                    </div>
+                </div>
+                
+                <!-- CATEGORÍA: GUARNICIONES - Tercera categoría del menú -->
+                <div class="menu-category">
+                    <h3>Guarniciones</h3>
+                    <!-- Primer plato de la categoría -->
+                    <div class="menu-item">
+                        <h4>Arroz Blanco</h4>
+                        <p>Arroz esponjoso cocinado con caldo de verduras</p>
+                    </div>
+                    <!-- Segundo plato de la categoría -->
+                    <div class="menu-item">
+                        <h4>Puré de Papas</h4>
+                        <p>Cremoso puré de papas con mantequilla y nuez moscada</p>
+                    </div>
+                    <!-- Tercer plato de la categoría -->
+                    <div class="menu-item">
+                        <h4>Ensaladas Frescas</h4>
+                        <p>Selección de ensaladas frescas con aderezo de la casa</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- DIVISOR VISUAL - Separa secciones de contenido -->
+            <div class="divider"></div>
+            
+            <!-- SECCIÓN DE COTIZACIÓN - Área para solicitar presupuestos -->
+            <div class="quote-section">
+                <h3>COTIZA AQUÍ:</h3>
+                <p>Solicita una cotización personalizada para tu evento</p>
+                <!-- Enlace/Botón para solicitar cotización -->
+                <a href="fformulario.html" class="quote-button" target="_blank">
+                    Solicitar Cotización
+                </a>
+            </div>
+            
+            <!-- DIVISOR VISUAL - Separa secciones de contenido -->
+            <div class="divider"></div>
+            
+            <!-- SECCIÓN DE REVISTA - Promoción de publicaciones del restaurante -->
+            <div class="magazine-section">
+                <h3>ADQUIERE NUESTRA REVISTA "SABORES QUE ENAMORAN"</h3>
+                <div class="magazine-items">
+                    <!-- PRIMER ARTÍCULO DE REVISTA -->
+                    <div class="magazine-item">
+                        <div class="magazine-placeholder" onclick="openModal('revista mockup sb.png')">
+                            <!-- Imagen de portada de revista -->
+                            <img src="revista mockup sb.png" alt="Portada Revista">
+                        </div>
+                        <h4>Edición Especial</h4>
+                        <p>Descubre nuestras recetas exclusivas en esta edición limitada</p>
+                    </div>
+                    
+                    <!-- SEGUNDO ARTÍCULO DE REVISTA -->
+                    <div class="magazine-item">
+                        <div class="magazine-placeholder" onclick="openModal('revista pag 1.png')">
+                            <!-- Imagen de interior de revista -->
+                            <img src="revista pag 1.png" alt="Foto Interior">
+                        </div>
+                        <h4>Recetas Exclusivas</h4>
+                        <p>Aprende a preparar nuestros platillos más populares</p>
+                    </div>
+                    
+                    <!-- TERCER ARTÍCULO DE REVISTA -->
+                    <div class="magazine-item">
+                        <div class="magazine-placeholder" onclick="openModal('revista sb mock up portada y paginas 6 y 7.png')">
+                            <!-- Imagen de artículo de revista -->
+                            <img src="revista sb mock up portada y paginas 6 y 7.png" alt="Artículo">
+                        </div>
+                        <h4>Tips Culinarios</h4>
+                        <p>Consejos de nuestros chefs para mejorar tus habilidades</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL/LIGHTBOX PARA AMPLIAR IMÁGENES -->
+    <div id="imageModal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+    
+    <!-- ========================================================================== -->
+    <!-- PIE DE PÁGINA - Información de contacto, redes sociales y derechos -->
+    <!-- ========================================================================== -->
+    <footer class="footer">
+        <!-- SECCIÓN DE LOGO Y DESCRIPCIÓN - Identidad visual y propósito -->
+        <div class="footer-section">
+            <!-- Logo en versión blanca -->
+            <img src="logo_1.png" alt="Logo Restaurante" class="footer-logo">
+            <!-- Descripción breve del restaurante -->
+            <p class="footer-description">Ofrecemos los mejores servicios de buffet para tus eventos especiales, con calidad y sabor inigualables.</p>
+            <!-- Iconos de redes sociales -->
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        
+        <!-- SECCIÓN DE CONTACTO - Información para contactar al restaurante -->
+        <div class="footer-section footer-contact">
+            <h3 class="footer-title">Contacto</h3>
+            <!-- Email de contacto -->
+            <p><i class="fas fa-envelope"></i>Sanbuenaventura023@gmail.com</p>
+            <!-- Teléfono de contacto -->
+            <p><i class="fas fa-phone"></i>4671-5665</p>
+            <!-- Dirección física -->
+            <p><i class="fas fa-map-marker-alt"></i>3ra avenida 1-83, zona 1 Boca del Monte</p>
+            <!-- Horario de atención -->
+            <p><i class="fas fa-clock"></i> Lun-Dom: 11:00 AM - 10:00 PM</p>
+        </div>
+        
+        <!-- SECCIÓN DE INFORMACIÓN - Detalles adicionales sobre el restaurante -->
+        <div class="footer-section footer-info">
+            <h3 class="footer-title">Información</h3>
+            <!-- Equipo creador -->
+            <p><i class="fas fa-users"></i> Creador: Andrea Rivas </p>
+            <!-- Diseñador principal -->
+            <p><i class="fas fa-paint-brush"></i> Diseñador: Kate Reynoso</p>
+            <!-- Especialidad culinaria -->
+          <p><i class="fas fa-graduation-cap"></i> Grado: C5- G5 </p>
+            <p><i class="fas fa-school"></i> Colegio Lehnsen</p>
+        </div>
+        
+        <!-- SECCIÓN DE CRÉDITOS - Derechos de autor e información legal -->
+        <div class="credits">
+            <p>&copy; 2023 Nuestro Restaurante - Buffet. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Función para abrir el modal con la imagen ampliada
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            
+            modal.style.display = "block";
+            modalImg.src = imageSrc;
+            
+            // Prevenir el scroll del cuerpo cuando el modal está abierto
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Función para cerrar el modal
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            modal.style.display = "none";
+            
+            // Restaurar el scroll del cuerpo
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Cerrar el modal al hacer clic fuera de la imagen
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+        
+        // Cerrar el modal con la tecla Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios de Catering - Buffet</title>
+    <!-- Preconexión para mejorar rendimiento de carga de fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Importación de fuente Poppins para textos generales -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Importación de fuente Montserrat para encabezados -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Kit de iconos Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== ESTILOS GENERALES ===== */
+        /* Reset de márgenes y padding para consistencia entre navegadores */
+        * {
+            margin: 0;
+            padding: 0;
+            /* Modelo de caja que incluye padding y border en el ancho/alto total */
+            box-sizing: border-box;
+            /* Fuente principal para todo el documento */
+            font-family: 'Poppins', sans-serif;
+            /* Transición suave para todos los elementos */
+            transition: all 0.3s ease;
+        }
+
+        /* Estilos del cuerpo del documento */
+        body {
+            background-color: #fff7f0; /* Color de fondo beige claro */
+            color: #333; /* Color de texto principal */
+            line-height: 1.6; /* Interlineado para mejor legibilidad */
+            min-height: 100vh; /* Altura mínima de toda la ventana */
+            display: flex;
+            flex-direction: column; /* Diseño en columna para estructura general */
+        }
+
+        /* Contenedor principal que permite que el footer se mantenga abajo */
+        .main-content {
+            flex: 1; /* Ocupa todo el espacio disponible */
+            padding-bottom: 50px; /* Espaciado inferior para separar del footer */
+        }
+
+        /* ===== ENCABEZADO MEJORADO ===== */
+        header {
+            background-color: #a85e17; /* Color marrón claro/naranja pastel */
+            padding: 15px 5%; /* Espaciado interno: 15px arriba/abajo, 5% izquierda/derecha */
+            display: flex;
+            justify-content: space-between; /* Distribuye espacio entre logo y navegación */
+            align-items: center; /* Centra verticalmente los elementos */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); /* Sombra sutil para dar profundidad */
+        }
+
+        /* Estilos para el logo */
+        .logo {
+            height: 70px; /* Altura fija para el logo */
+            transition: transform 0.3s ease; /* Transición suave para efectos hover */
+            filter: brightness(0) invert(1); /* Convierte el logo a blanco */
+        }
+
+        /* Efecto de escala al pasar el mouse sobre el logo */
+        .logo:hover {
+            transform: scale(1.05); /* Aumenta ligeramente el tamaño */
+        }
+        /* Estilos para la lista de navegación */
+        nav ul {
+            display: flex; /* Diseño flexible para elementos en línea */
+            list-style: none; /* Elimina los puntos de la lista */
+        }
+
+        /* Estilos para cada elemento de la lista de navegación */
+        nav ul li {
+            margin-left: 30px; /* Espaciado entre elementos de navegación */
+            position: relative; /* Posicionamiento relativo para elementos hijos absolutos */
+        }
+
+        /* Estilos para los enlaces de navegación */
+        nav ul li a {
+            text-decoration: none; /* Elimina subrayado predeterminado */
+            color: white; /* Color de texto blanco */
+            font-weight: 600; /* Grosor de fuente seminegrita */
+            padding: 8px 0; /* Espaciado interno arriba/abajo */
+            position: relative; /* Para pseudo-elementos posicionados absolutamente */
+            font-size: 1.05rem; /* Tamaño de fuente ligeramente aumentado */
+        }
+
+        /* Efecto hover para enlaces de navegación */
+        nav ul li a:hover {
+            color: #fff; /* Mantiene color blanco (podría cambiarse) */
+        }
+
+        /* Pseudo-elemento para la línea inferior animada */
+        nav ul li a:after {
+            content: ''; /* Contenido vacío necesario */
+            position: absolute; /* Posicionamiento absoluto respecto al enlace */
+            width: 0; /* Ancho inicial cero (se expandirá con hover) */
+            height: 3px; /* Altura de la línea */
+            background: #fff; /* Color blanco para la línea */
+            bottom: 0; /* Posiciona en la parte inferior */
+            left: 0; /* Alineado a la izquierda */
+            transition: width 0.3s; /* Transición solo para el ancho */
+            border-radius: 3px; /* Bordes ligeramente redondeados */
+        }
+
+        /* Expande la línea al pasar el mouse */
+        nav ul li a:hover:after {
+            width: 100%; /* Ancho completo del enlace */
+        }
+
+        /* ===== CARRUSEL HERO ===== */
+        .hero-carousel {
+            position: relative;
+            width: calc(100% - 40px);
+            height: 60vh;
+            overflow: hidden;
+            margin: 20px auto;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .carousel-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .carousel-slide.active {
+            opacity: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 7s ease; /* Transición más lenta para el efecto de zoom */
+        }
+
+        /* Efecto de zoom suave en las imágenes del carrusel */
+        .carousel-slide.active img {
+            transform: scale(1.05); /* Zoom suave en la imagen activa */
+        }
+
+        .carousel-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Logo en el carrusel - grande y centrado */
+        .hero-logo {
+            height: 180px;
+            width: auto;
+            filter: brightness(0) invert(1); /* Logo en blanco */
+            z-index: 2;
+            position: relative;
+            transition: none; /* Sin transición para que no se mueva con el zoom */
+        }
+
+        .carousel-controls {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+
+        .carousel-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .carousel-indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .carousel-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 3;
+        }
+
+        .carousel-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        /* ===== SECCIÓN GALERÍA ===== */
+        .gallery {
+            padding: 60px 5%; /* Espaciado interno: 60px arriba/abajo, 5% laterales */
+            text-align: center; /* Centrado de todo el contenido */
+        }
+
+        /* Título de la sección galería */
+        .gallery h2 {
+            margin-bottom: 50px; /* Espaciado inferior grande */
+            font-size: 2.5rem; /* Tamaño de fuente grande */
+            color: #333; /* Color de texto oscuro */
+            font-weight: 600; /* Negrita */
+            position: relative; /* Para pseudo-elemento posicionado absolutamente */
+            display: inline-block; /* Para que el subrayado no ocupe todo el ancho */
+            /* Aplicando la fuente Montserrat como en el código anterior para encabezados */
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Línea decorativa bajo el título */
+        .gallery h2:after {
+            content: ''; /* Contenido vacío necesario */
+            position: absolute; /* Posicionamiento relativo al título */
+            width: 60px; /* Ancho de la línea */
+            height: 3px; /* Grosor de la línea */
+            background: #e3ab7d; /* Color marrón claro/naranja pastel */
+            bottom: -15px; /* Posicionamiento bajo el texto */
+            left: 50%; /* Centrado horizontal */
+            transform: translateX(-50%); /* Ajuste para centrado preciso */
+        }
+
+        /* Contenedor grid para los items de la galería */
+        .gallery-container {
+            display: grid; /* Usando CSS Grid para layout responsive */
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Columnas responsive */
+            gap: 30px; /* Espaciado entre elementos de la grid */
+            max-width: 1200px; /* Ancho máximo para pantallas grandes */
+            margin: 0 auto; /* Centrado horizontal */
+        }
+
+        /* Items individuales de la galería */
+        .gallery-item {
+            background: white; /* Fondo blanco */
+            border-radius: 12px; /* Bordes redondeados */
+            overflow: hidden; /* Oculta cualquier contenido que desborde */
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1); /* Sombra suave */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Transición con curva easing personalizada */
+        }
+
+        /* Efecto hover para items de galería */
+        .gallery-item:hover {
+            transform: translateY(-10px); /* Levanta el elemento */
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15); /* Sombra más pronunciada */
+        }
+
+        /* Imágenes dentro de los items de galería */
+        .gallery-item img {
+            width: 100%; /* Ancho completo del contenedor */
+            height: 220px; /* Altura fija para uniformidad */
+            object-fit: cover; /* Cubre el espacio manteniendo proporciones */
+            transition: transform 0.7s ease, filter 0.5s ease; /* Transiciones para transform y filtro */
+        }
+
+        /* Efecto hover para imágenes de galería */
+        .gallery-item:hover img {
+            transform: scale(1.08); /* Zoom suave */
+            filter: brightness(1.05); /* Aumenta ligeramente el brillo */
+        }
+
+        /* Títulos de los items de galería */
+        .gallery-item h3 {
+            margin: 20px 0; /* Espaciado superior e inferior */
+            font-size: 1.5rem; /* Tamaño de fuente */
+            color: #a85e17; /* Color marrón oscuro/naranja */
+            font-weight: 600; /* Negrita */
+            padding: 0 20px; /* Espaciado lateral */
+            /* Aplicando la fuente Montserrat como en el código anterior para encabezados */
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* ===== ESLOGAN ===== */
+        .slogan-box {
+            background: linear-gradient(to right, #a85e17, #c47a3a); /* Degradado marrón/naranja */
+            padding: 50px; /* Espaciado interno generoso */
+            margin: 60px auto; /* Centrado con margen superior/inferior */
+            max-width: 800px; /* Ancho máximo */
+            border-radius: 15px; /* Bordes redondeados */
+            text-align: center; /* Texto centrado */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* Sombra */
+            transition: all 0.4s ease; /* Transición suave para efectos hover */
+        }
+
+        /* Efecto hover para la caja de eslogan */
+        .slogan-box:hover {
+            transform: scale(1.02); /* Aumenta ligeramente el tamaño */
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2); /* Sombra más pronunciada */
+        }
+
+        /* Texto del eslogan */
+        .slogan-box p {
+            font-size: 2rem; /* Tamaño de fuente grande */
+            color: #fff; /* Texto blanco */
+            font-weight: 400; /* Peso normal (no negrita) */
+            letter-spacing: 1px; /* Espaciado entre letras */
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3); /* Sombra de texto sutil */
+            /* Aplicando la fuente Montserrat como en el código anterior para encabezados */
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* ===== SECCIÓN IMAGEN-TEXTO ===== */
+        .image-text-section {
+            display: flex; /* Diseño flexible para alinear imagen y texto */
+            align-items: center; /* Centrado vertical de los elementos */
+            margin: 80px auto; /* Margen superior/inferior y centrado horizontal */
+            padding: 0 5%; /* Espaciado lateral */
+            max-width: 1200px; /* Ancho máximo para pantallas grandes */
+            gap: 40px; /* Espacio entre imagen y texto */
+        }
+
+        /* Variante con orden inverso (imagen a la derecha) */
+        .image-text-section.reverse {
+            flex-direction: row-reverse; /* Invierte el orden de los elementos flex */
+        }
+
+        /* Contenedor de la imagen */
+        .image-text-section .image-container {
+            flex: 1; /* Ocupa 1 parte del espacio disponible */
+            overflow: hidden; /* Oculta cualquier desbordamiento */
+            border-radius: 15px; /* Bordes redondeados */
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15); /* Sombra */
+        }
+
+        /* Imagen dentro del contenedor */
+        .image-text-section .image-container img {
+            width: 100%; /* Ancho completo */
+            height: 400px; /* Altura fija */
+            object-fit: cover; /* Cubre el espacio manteniendo proporciones */
+            transition: transform 0.7s ease; /* Transición suave para zoom */
+        }
+
+        /* Efecto hover para imágenes */
+        .image-text-section .image-container:hover img {
+            transform: scale(1.05); /* Zoom suave al pasar el mouse */
+        }
+
+        /* Contenedor de texto */
+        .image-text-section .text-container {
+            flex: 1; /* Ocupa 1 parte del espacio disponible */
+            padding: 20px; /* Espaciado interno */
+        }
+
+        /* Títulos en secciones imagen-texto */
+        .image-text-section .text-container h3 {
+            font-size: 2rem; /* Tamaño de fuente grande */
+            color: #a85e17; /* Color marrón oscuro/naranja */
+            margin-bottom: 25px; /* Espaciado inferior */
+            font-weight: 600; /* Negrita */
+            position: relative; /* Para pseudo-elemento posicionado absolutamente */
+            display: inline-block; /* Para que el subrayado no ocupe todo el ancho */
+            /* Aplicando la fuente Montserrat como en el código anterior para encabezados */
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Línea decorativa bajo los títulos */
+        .image-text-section .text-container h3:after {
+            content: ''; /* Contenido vacío necesario */
+            position: absolute; /* Posicionamiento relativo al título */
+            width: 50px; /* Ancho de la línea */
+            height: 3px; /* Grosor de la línea */
+            background: #e3ab7d; /* Color marrón claro/naranja pastel */
+            bottom: -10px; /* Posicionamiento bajo el texto */
+            left: 0; /* Alineado a la izquierda */
+        }
+
+        /* Párrafos en secciones imagen-texto */
+        .image-text-section .text-container p {
+            font-size: 1.1rem; /* Tamaño de fuente ligeramente aumentado */
+            line-height: 1.8; /* Interlineado generoso para mejor legibilidad */
+            color: #555; /* Color de texto gris oscuro */
+        }
+
+        /* ===== PIE DE PÁGINA MEJORADO ===== */
+        footer {
+            background: linear-gradient(to right, #a85e17, #c47a3a); /* Degradado marrón/naranja */
+            color: white; /* Texto blanco */
+            padding: 40px 5% 30px; /* Espaciado interno: 40px arriba, 5% laterales, 30px abajo */
+            text-align: left; /* Alineación izquierda por defecto */
+            width: 100%; /* Ancho completo */
+            display: flex;
+            justify-content: space-between; /* Distribuye el espacio entre secciones */
+            flex-wrap: wrap; /* Permite que las secciones se envuelvan en pantallas pequeñas */
+            gap: 40px; /* Espacio entre secciones */
+        }
+
+        /* Secciones individuales del footer */
+        .footer-section {
+            flex: 1; /* Cada sección ocupa igual espacio */
+            min-width: 250px; /* Ancho mínimo antes de envolverse */
+        }
+
+        /* Títulos de sección del footer */
+        .footer-title {
+            font-size: 1.4rem; /* Tamaño de fuente */
+            margin-bottom: 20px; /* Espaciado inferior */
+            position: relative; /* Para pseudo-elemento posicionado absolutamente */
+            padding-bottom: 10px; /* Espaciado inferior para la línea decorativa */
+            font-weight: 600; /* Negrita */
+            /* Aplicando la fuente Montserrat como en el código anterior para encabezados */
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Línea decorativa bajo los títulos del footer */
+        .footer-title:after {
+            content: ''; /* Contenido vacío necesario */
+            position: absolute; /* Posicionamiento relativo al título */
+            width: 50px; /* Ancho de la línea */
+            height: 3px; /* Grosor de la línea */
+            background: rgba(255,255,255,0.7); /* Blanco semitransparente */
+            bottom: 0; /* Al fondo del elemento */
+            left: 0; /* Alineado a la izquierda */
+            border-radius: 2px; /* Bordes ligeramente redondeados */
+        }
+
+        /* Logo en el footer */
+        .footer-logo {
+            height: 80px; /* Altura fija */
+            transition: transform 0.4s ease; /* Transición suave para efectos hover */
+            filter: brightness(0) invert(1); /* Convierte logo a blanco (independientemente de su color original) */
+            margin-bottom: 15px; /* Espaciado inferior */
+        }
+
+        /* Efecto hover para logo del footer */
+        .footer-logo:hover {
+            transform: scale(1.08); /* Aumenta ligeramente el tamaño */
+            opacity: 0.9; /* Ligera transparencia */
+        }
+
+        /* Logo del colegio en el footer */
+        .school-logo {
+            height: 70px; /* Altura fija */
+            margin: 15px 0; /* Margen superior e inferior */
+            filter: brightness(0) invert(1); /* Convierte logo a blanco */
+            display: block; /* Asegura que es un elemento de bloque */
+        }
+
+        /* Párrafos de contacto e información */
+        .footer-contact p, .footer-info p {
+            margin-bottom: 15px; /* Espaciado inferior entre párrafos */
+            font-size: 1rem; /* Tamaño de fuente estándar */
+            display: flex; /* Para alinear iconos y texto */
+            align-items: center; /* Centrado vertical de iconos y texto */
+        }
+
+        /* Iconos en los párrafos de contacto e información */
+        .footer-contact p i, .footer-info p i {
+            margin-right: 12px; /* Espaciado a la derecha del icono */
+            font-size: 1.2rem; /* Tamaño de icono ligeramente aumentado */
+            min-width: 25px; /* Ancho mínimo para alineación consistente */
+            text-align: center; /* Centrado del icono en su espacio */
+        }
+
+        /* Contenedor de iconos sociales */
+        .social-icons {
+            display: flex; /* Diseño flexible para iconos en línea */
+            gap: 15px; /* Espacio entre iconos */
+            margin-top: 20px; /* Espaciado superior */
+        }
+
+        /* Enlaces de iconos sociales */
+        .social-icons a {
+            color: white; /* Color blanco para los iconos */
+            font-size: 1.4rem; /* Tamaño de icono grande */
+            transition: all 0.3s ease; /* Transición suave para efectos hover */
+            background: rgba(255,255,255,0.1); /* Fondo blanco semitransparente */
+            width: 45px; /* Ancho fijo */
+            height: 45px; /* Alto fijo (cuadrado) */
+            border-radius: 50%; /* Bordes redondeados para forma circular */
+            display: flex;
+            align-items: center; /* Centrado vertical */
+            justify-content: center; /* Centrado horizontal */
+        }
+
+        /* Efecto hover para iconos sociales */
+        .social-icons a:hover {
+            transform: translateY(-5px); /* Levanta ligeramente el icono */
+            background: rgba(255,255,255,0.2); /* Fondo más opaco */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra sutil */
+        }
+
+        /* Sección de créditos en el footer */
+        .credits {
+            width: 100%; /* Ancho completo */
+            text-align: center; /* Texto centrado */
+            margin-top: 30px; /* Espaciado superior */
+            padding-top: 20px; /* Espaciado interno superior */
+            border-top: 1px solid rgba(255,255,255,0.3); /* Línea divisoria superior */
+            font-size: 0.9rem; /* Tamaño de fuente pequeño */
+            opacity: 0.9; /* Ligera transparencia */
+        }
+
+        /* Descripción en el footer */
+        .footer-description {
+            margin: 10px 0 15px; /* Margen superior e inferior */
+            line-height: 1.6; /* Interlineado para mejor legibilidad */
+            font-size: 0.95rem; /* Tamaño de fuente */
+            opacity: 0.9; /* Ligera transparencia */
+            max-width: 300px; /* Ancho máximo para evitar líneas muy largas */
+        }
+
+        /* ===== DISEÑO RESPONSIVO ===== */
+        /* Para pantallas de hasta 1200px de ancho */
+        @media (max-width: 1200px) {
+            .hero-logo {
+                height: 150px; /* Reduce tamaño del logo en hero */
+            }
+            
+            .image-text-section .image-container img {
+                height: 350px; /* Reduce altura de imágenes */
+            }
+        }
+
+        /* Para pantallas de hasta 992px de ancho (tabletas landscape) */
+        @media (max-width: 992px) {
+            .hero-carousel {
+                height: 50vh; /* Reduce altura del hero */
+            }
+            
+            .hero-logo {
+                height: 120px; /* Reduce más el tamaño del logo */
+            }
+            
+            .slogan-box p {
+                font-size: 1.8rem; /* Reduce tamaño de texto de eslogan */
+            }
+            
+            .image-text-section {
+                flex-direction: column; /* Cambia a disposición vertical */
+                margin: 60px auto; /* Ajusta margen */
+            }
+            
+            .image-text-section.reverse {
+                flex-direction: column; /* Mantiene vertical incluso en orden inverso */
+            }
+            
+            .image-text-section .image-container img {
+                height: 300px; /* Reduce altura de imágenes */
+            }
+
+            footer {
+                gap: 30px; /* Reduce espacio entre secciones del footer */
+            }
+        }
+
+        /* Para pantallas de hasta 768px de ancho (tabletas portrait) */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column; /* Cambia a disposición vertical */
+                padding: 15px; /* Reduce espaciado interno */
+            }
+            
+            .logo {
+                margin-bottom: 15px; /* Añade margen inferior al logo */
+                height: 65px; /* Reduce ligeramente la altura del logo */
+            }
+            
+            nav ul {
+                width: 100%; /* Ocupa todo el ancho disponible */
+                justify-content: space-around; /* Distribuye espacio uniformemente */
+            }
+            
+            nav ul li {
+                margin: 0; /* Elimina margen entre elementos */
+            }
+            
+            .hero-carousel {
+                height: 40vh; /* Reduce altura del hero */
+                width: calc(100% - 30px); /* Ajusta ancho con menos margen */
+            }
+            
+            .hero-logo {
+                height: 100px; /* Reduce más el tamaño del logo */
+            }
+            
+            .gallery h2 {
+                font-size: 2rem; /* Reduce tamaño de título de galería */
+            }
+            
+            .gallery-item h3 {
+                font-size: 1.3rem; /* Reduce tamaño de títulos de items */
+            }
+            
+            .slogan-box {
+                padding: 30px; /* Reduce espaciado interno */
+                margin: 40px 20px; /* Ajusta márgenes */
+            }
+            
+            .slogan-box p {
+                font-size: 1.6rem; /* Reduce tamaño de texto de eslogan */
+            }
+            
+            footer {
+                flex-direction: column; /* Cambia to disposición vertical */
+                text-align: center; /* Centra todo el texto */
+                padding: 30px 20px; /* Ajusta espaciado interno */
+                gap: 30px; /* Espacio entre secciones */
+            }
+            
+            .footer-title:after {
+                left: 50%; /* Centra la línea decorativa */
+                transform: translateX(-50%); /* Ajuste para centrado preciso */
+            }
+            
+            .footer-contact, .footer-info {
+                order: -1; /* Cambia orden para mostrar primero contacto e info */
+            }
+            
+            .social-icons {
+                justify-content: center; /* Centra iconos sociales */
+            }
+            
+            .footer-contact p, .footer-info p {
+                justify-content: center; /* Centra texto e iconos */
+            }
+
+            .footer-description {
+                max-width: 100%; /* Permite que ocupe todo el ancho */
+                margin: 15px auto; /* Centra con margen */
+            }
+        }
+
+        /* Para pantallas de hasta 576px de ancho (móviles) */
+        @media (max-width: 576px) {
+            .hero-logo {
+                height: 80px; /* Tamaño aún más pequeño para el logo */
+            }
+            
+            .gallery h2 {
+                font-size: 1.8rem; /* Reduce tamaño de título de galería */
+            }
+            
+            .gallery-container {
+                grid-template-columns: 1fr; /* Una sola columna */
+            }
+            
+            .slogan-box p {
+                font-size: 1.4rem; /* Reduce tamaño de texto de eslogan */
+            }
+            
+            .image-text-section .text-container h3 {
+                font-size: 1.6rem; /* Reduce tamaño de títulos */
+            }
+            
+            .image-text-section .text-container p {
+                font-size: 1rem; /* Reduce tamaño de texto */
+            }
+            
+            .footer-title {
+                font-size: 1.3rem; /* Reduce tamaño de títulos de footer */
+            }
+            
+            .carousel-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <!-- ===== ENCABEZADO ===== -->
+        <header>
+            <div class="logo">
+                <!-- Logo de la empresa - se espera que exista un archivo logo_2.png -->
+                <img src="logo_2.png" alt="Logo del catering" class="logo">
+            </div>
+            
+            <!-- Menú de navegación principal -->
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="nosotros.html">Nosotros</a></li>
+                    <li><a href="servicios.html">Servicios</a></li>
+                    <li><a href="menu.html">Menú</a></li>
+                    <li><a href="fformulario.html">Contacto</a></li>
+                    
+                </ul>
+            </nav>
+        </header>
+
+        <!-- ===== CARRUSEL HERO ===== -->
+        <section class="hero-carousel">
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-slide active">
+                    <img src="carusel1.jpg" alt="Elegante buffet para eventos">
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="carousel-slide">
+                    <img src="carucel 2.jpeg" alt="Chefs preparando comida gourmet">
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="carousel-slide">
+                    <img src="carucel 3.jpeg" alt="Mesa elegantemente decorada para evento">
+                </div>
+                
+                <!-- Slide 4 -->
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Platos gourmet exquisitamente presentados">
+                </div>
+            </div>
+            
+            <!-- Overlay y logo (en lugar del título) -->
+            <div class="carousel-overlay">
+                <img src="logo_1.png" alt="Logo del catering" class="hero-logo">
+            </div>
+            
+            <!-- Controles de navegación -->
+            <div class="carousel-nav">
+                <button class="carousel-btn prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-btn next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Indicadores -->
+            <div class="carousel-controls">
+                <div class="carousel-indicator active" data-index="0"></div>
+                <div class="carousel-indicator" data-index="1"></div>
+                <div class="carousel-indicator" data-index="2"></div>
+                <div class="carousel-indicator" data-index="3"></div>
+            </div>
+        </section>
+
+        <!-- ===== ESLOGAN ===== -->
+        <!-- Sección destacada con el eslogan de la empresa -->
+        <div class="slogan-box">
+            <p>"¡Saborea Momentos Inolvidables!"</p>
+        </div>
+
+        <!-- ===== SECCIÓN IMAGEN-TEXTO ===== -->
+        <!-- Primera sección con imagen a la derecha y texto a la izquierda -->
+        <section class="image-text-section">
+            <div class="text-container">
+                <h3>Ingredientes de Primera Calidad</h3>
+                <p>En nuestro buffet, cada platillo está preparado con ingredientes de primera calidad, seleccionados cuidadosamente para garantizar frescura, sabor y una experiencia culinaria inigualable. Nos comprometemos a ofrecer solo lo mejor, porque sabemos que una buena comida empieza con excelentes ingredientes.</p>
+            </div>
+            <div class="image-container">
+                <img src="comida3.jpeg" alt="Ingredientes frescos de calidad">
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN IMAGEN-TEXTO ===== -->
+        <!-- Segunda sección con imagen a la izquierda y texto a la derecha (reverse) -->
+        <section class="image-text-section reverse">
+            <div class="text-container">
+                <h3>Una Experiencia Completa</h3>
+                <p>Más que una comida, ofrecemos una experiencia. Nuestro buffet está diseñado para que disfrutes cada momento en un ambiente cómodo, acogedor y con una atención que te hará sentir especial.</p>
+            </div>
+            <div class="image-container">
+                <img src="chefs.jpeg" alt="Ambiente acogedor para eventos">
+            </div>
+        </section>
+
+        <!-- ===== SECCIÓN GALERÍA ===== -->
+        <!-- Sección que muestra los servicios principales - MOVIDA AL FINAL -->
+        <section class="gallery">
+            <h2>Nuestros Servicios</h2>
+            <div class="gallery-container">
+                <!-- Servicio 1: Alquiler de cristalería -->
+                <div class="gallery-item">
+                    <img src="cristaleria4.jpeg" alt="Alquiler de cristalería para eventos">
+                    <h3>Alquiler de Cristalería</h3>
+                </div>
+                
+                <!-- Servicio 2: Servicio de comida -->
+                <div class="gallery-item">
+                    <img src="comida2.jpeg" alt="Servicio de comida para eventos">
+                    <h3>Servicio de Comida para Eventos</h3>
+                </div>
+                
+                <!-- Servicio 3: Servicio de meseros -->
+                <div class="gallery-item">
+                    <img src="meseroos2.jpeg" alt="Servicio profesional de meseros">
+                    <h3>Servicio de Meseros</h3>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== PIE DE PÁGINA MEJORADO ===== -->
+    <footer>
+        <!-- Sección 1: Logo y descripción -->
+        <div class="footer-section">
+            <img src="logo_1.png" alt="Logo del catering" class="footer-logo">
+            <p class="footer-description">Ofrecemos los mejores servicios de catering para tus eventos especiales, con calidad y sabor inigualables.</p>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/sanbuena.salon?igsh=M2szcWJtZGkweGx6" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        
+        <!-- Sección 2: Información de contacto -->
+        <div class="footer-section footer-contact">
+            <h3 class="footer-title">Contacto</h3>
+            <p><i class="fas fa-envelope"></i> Sanbuenaventura023@gmail.com</p>
+            <p><i class="fas fa-phone"></i> 4671-5665</p>
+            <p><i class="fas fa-map-marker-alt"></i> 3ra avenida 1-83, zona 1 Boca del Monte</p>
+            <p><i class="fas fa-clock"></i> Lun-Vie: 9:00 AM - 6:00 PM</p>
+        </div>
+        
+        <!-- Sección 3: Información del equipo -->
+        <div class="footer-section footer-info">
+            <h3 class="footer-title">Información</h3>
+            <p><i class="fas fa-users"></i> Creador: Andrea Rivas </p>
+            <p><i class="fas fa-paint-brush"></i> Diseñador: Kate Reynoso </p>
+            <p><i class="fas fa-graduation-cap"></i> Grado: C5- G5</p>
+            <p><i class="fas fa-school"></i> Colegio Lehnsen</p>
+        </div>
+        
+        <!-- Sección 4: Créditos -->
+        <div class="credits">
+            <p>&copy; 2023 Servicios de Catering - Buffet. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript para el funcionamiento del carrusel -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos del carrusel
+            const slides = document.querySelectorAll('.carousel-slide');
+            const indicators = document.querySelectorAll('.carousel-indicator');
+            const prevBtn = document.querySelector('.prev-btn');
+            const nextBtn = document.querySelector('.next-btn');
+            
+            let currentSlide = 0;
+            let slideInterval;
+            
+            // Función para mostrar una slide específica
+            function showSlide(index) {
+                // Oculta todas las slides
+                slides.forEach(slide => slide.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+                
+                // Ajusta el índice si es necesario
+                if (index >= slides.length) currentSlide = 0;
+                else if (index < 0) currentSlide = slides.length - 1;
+                else currentSlide = index;
+                
+                // Muestra la slide actual
+                slides[currentSlide].classList.add('active');
+                indicators[currentSlide].classList.add('active');
+            }
+            
+            // Función para avanzar a la siguiente slide
+            function nextSlide() {
+                showSlide(currentSlide + 1);
+            }
+            
+            // Función para iniciar el carrusel automático
+            function startCarousel() {
+                slideInterval = setInterval(nextSlide, 5000); // Cambia cada 5 segundos
+            }
+            
+            // Función para detener el carrusel automático
+            function stopCarousel() {
+                clearInterval(slideInterval);
+            }
+            
+            // Event listeners para los controles
+            prevBtn.addEventListener('click', () => {
+                stopCarousel();
+                showSlide(currentSlide - 1);
+                startCarousel();
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                stopCarousel();
+                nextSlide();
+                startCarousel();
+            });
+            
+            // Event listeners para los indicadores
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    stopCarousel();
+                    const slideIndex = parseInt(this.getAttribute('data-index'));
+                    showSlide(slideIndex);
+                    startCarousel();
+                });
+            });
+            
+            // Pausar carrusel al pasar el mouse
+            const carousel = document.querySelector('.hero-carousel');
+            carousel.addEventListener('mouseenter', stopCarousel);
+            carousel.addEventListener('mouseleave', startCarousel);
+            
+            // Iniciar el carrusel
+            startCarousel();
+        });
+    </script>
+</body>
+</html>

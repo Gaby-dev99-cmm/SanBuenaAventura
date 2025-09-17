@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iContactanos! - Buffet</title>
+    <!-- Enlaces a hojas de estilo externas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos generales y reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: white;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 20px 0;
+        }
+        
+        /* Estilos para la barra de navegación */
+        .navbar {
+            background-color: #a85e17;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 75px;
+            margin-right: 40px;
+            transition: transform 0.3s ease;
+            filter: brightness(0) invert(1);
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 5px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #ffd8ab;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #ffd8ab;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        /* Estilos para el encabezado de la página */
+        .header {
+            background-color: #e3ab7d;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            letter-spacing: 2px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Estilos para el contenedor del formulario */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto 50px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .form-title {
+            text-align: center;
+            color: #a85e17;
+            margin-bottom: 30px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .form-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: #e3ab7d;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* Estilos para el formulario de contacto */
+        .contact-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e3ab7d;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: #a85e17;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(168, 94, 23, 0.2);
+        }
+        
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        .required-field:after {
+            content: '*';
+            color: #e74c3c;
+            margin-left: 4px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            grid-column: span 2;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            margin-right: 10px;
+        }
+        
+        .submit-btn {
+            grid-column: span 2;
+            background-color: #a85e17;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #8a4d15;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        
+        /* Estilos para mensajes de estado (éxito/error) */
+        .status-message {
+            padding: 12px 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        /* Estilos para el pie de página */
+        .footer {
+            background-color: #a85e17;
+            color: white;
+            padding: 50px 5% 30px;
+            margin-top: 80px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .footer-title:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: rgba(255,255,255,0.7);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .footer-logo {
+            height: 85px;
+            transition: transform 0.4s ease;
+            filter: brightness(0) invert(1);
+            margin-bottom: 15px;
+        }
+
+        .footer-logo:hover {
+            transform: scale(1.08);
+            opacity: 0.9;
+        }
+
+        .footer-contact p, .footer-info p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact p i, .footer-info p i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .credits {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .footer-description {
+            margin: 10px 0 15px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            max-width: 300px;
+        }
+        
+        /* Estilos para la constancia de envío */
+        .constancia-container {
+            display: none;
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .constancia-header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .constancia-logo {
+            height: 100px;
+            margin-bottom: 15px;
+        }
+        
+        .constancia-title {
+            color: #a85e17;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .constancia-subtitle {
+            color: #777;
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        
+        .constancia-body {
+            margin-bottom: 30px;
+        }
+        
+        .constancia-data {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .constancia-label {
+            font-weight: 600;
+            color: #555;
+            display: inline-block;
+            width: 180px;
+        }
+        
+        .constancia-value {
+            color: #333;
+        }
+        
+        .constancia-footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .constancia-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .constancia-btn {
+            background-color: #a85e17;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .constancia-btn:hover {
+            background-color: #8a4d15;
+        }
+        
+        /* Estilos para la base de datos (oculta al usuario) */
+        .database-container {
+            display: none; /* Mantenemos la base de datos oculta */
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .database-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .database-controls button {
+            background-color: #a85e17;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .database-controls button:hover {
+            background-color: #8a4d15;
+        }
+        
+        .database-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        .database-table th, 
+        .database-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .database-table th {
+            background-color: #e3ab7d;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .database-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        /* Media queries para diseño responsive */
+        @media (max-width: 768px) {
+            .contact-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-group.full-width,
+            .checkbox-group,
+            .submit-btn {
+                grid-column: 1;
+            }
+            
+            .header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .form-title {
+                font-size: 1.7rem;
+            }
+            
+            .constancia-controls,
+            .database-controls {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .logo {
+                margin: 0 0 15px 0;
+                height: 65px;
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .nav-links li {
+                margin: 0 5px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+                padding: 0 15px;
+            }
+            
+            .footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+                gap: 30px;
+            }
+            
+            .footer-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-contact p, .footer-info p {
+                justify-content: center;
+            }
+
+            .footer-description {
+                max-width: 100%;
+                margin: 15px auto;
+            }
+            
+            .footer-logo {
+                height: 70px;
+            }
+            
+            .constancia-label {
+                width: 120px;
+            }
+        }
+        
+        /* Estilos para impresión */
+        @media print {
+            .navbar, .footer, .form-container, .constancia-controls, .database-controls {
+                display: none !important;
+            }
+            
+            .constancia-container,
+            .database-container {
+                display: block !important;
+                box-shadow: none;
+                padding: 0;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Contenido principal de la página -->
+    <div class="main-content">
+        <!-- Barra de navegación -->
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="logo_2.png" alt="Logo Buffet" class="logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="fformulario.html">Contacto</a></li>
+            </ul>
+        </nav>
+        
+        <!-- Encabezado de la página -->
+        <div class="header">
+            <h1>¡CONTÁCTANOS!</h1>
+        </div>
+        
+        <!-- Contenedor del formulario de contacto -->
+        <div class="form-container">
+            <h2 class="form-title">Formulario de Contacto</h2>
+            
+            <!-- Mensaje de estado (éxito/error) -->
+            <div id="status-message" class="status-message"></div>
+            
+            <!-- Formulario de contacto -->
+            <form id="contact-form" class="contact-form">
+                <div class="form-group">
+                    <label for="nombre" class="required-field">Nombre y Apellido</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ingresa tu nombre completo">
+                </div>
+                
+                <div class="form-group">
+                    <label for="documento" class="required-field">Documento de identidad</label>
+                    <input type="text" id="documento" name="documento" required placeholder="Número de documento">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="required-field">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required placeholder="tu.correo@ejemplo.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="telefono" class="required-field">Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" required placeholder="Número de teléfono">
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="indicos" class="required-field">Indicadores</label>
+                    <select id="indicos" name="indicos[]" multiple required>
+                        <option value="calidad_servicio">servicios de meseros </option>
+                        <option value="variedad_menu">Menú</option>
+                        <option value="presentacion">Cotizacion</option>
+                        <option value="atencion">Atención al cliente</option>
+                        <option value="precios">Servicios Extra </option>
+                        <option value="ambiente">Ambiente</option>
+                    </select>
+                    <small>Mantén presionada la tecla Ctrl para seleccionar múltiples opciones</small>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="mensaje" class="required-field">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" required placeholder="Escribe tu mensaje aquí..."></textarea>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terminos" name="terminos" required>
+                    <label for="terminos" class="required-field">Acepto los términos y condiciones</label>
+                </div>
+                
+                <button type="submit" class="submit-btn">Enviar Mensaje</button>
+            </form>
+        </div>
+        
+        <!-- Constancia de envío (se muestra después de enviar el formulario) -->
+        <div id="constancia" class="constancia-container">
+            <div class="constancia-header">
+                <img src="logo_2.png" alt="Logo Buffet" class="constancia-logo">
+                <h2 class="constancia-title">Constancia de Recepción</h2>
+                <p class="constancia-subtitle">Su solicitud ha sido recibida exitosamente</p>
+            </div>
+            
+            <div class="constancia-body">
+                <div class="constancia-data">
+                    <span class="constancia-label">Número de referencia:</span>
+                    <span class="constancia-value" id="ref-number"></span>
+                </div>
+                
+                <div class="constancia-data">
+                    <span class="constancia-label">Fecha y hora:</span>
+                    <span class="constancia-value" id="fecha-envio"></span>
+                </div>
+                
+                <div class="constancia-data">
+                    <span class="constancia-label">Nombre completo:</span>
+                    <span class="constancia-value" id="constancia-nombre"></span>
+                </div>
+                
+                <div class="constancia-data">
+                    <span class="constancia-label">Documento de identidad:</span>
+                    <span class="constancia-value" id="constancia-documento"></span>
+                </div>
+                
+                <div class="constancia-data">
+                    <span class="constancia-label">Correo electrónico:</span>
+                    <span class="constancia-value" id="constancia-email"></span>
+                </div>
+                
+                <div class="constancia-data">
+                    <span class="constancia-label">Teléfono:</span>
+                    <span class="constancia-value" id="constancia-telefono"></span>
+                </div>
+                
+                <div class="constancia-data">
+                    <span class="constancia-label">Indicadores:</span>
+                    <span class="constancia-value" id="constancia-indicadores"></span>
+                </div>
+                
+                <div class="constancia-data">
+                    <span class="constancia-label">Mensaje:</span>
+                    <span class="constancia-value" id="constancia-mensaje"></span>
+                </div>
+            </div>
+            
+            <div class="constancia-footer">
+                <p>Le estaremos contactando dentro de las próximas 48 horas.</p>
+                <p>Gracias por confiar en nuestros servicios.</p>
+                
+                <div class="constancia-controls">
+                    <button onclick="window.print()" class="constancia-btn">Imprimir Constancia</button>
+                    <button onclick="ocultarConstancia()" class="constancia-btn">Volver al Formulario</button>
+                    <!-- Botón para ver base de datos eliminado según solicitud -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Base de datos (oculta al usuario pero mantenida en el código) -->
+        <div id="database" class="database-container">
+            <h2 class="form-title">Base de Datos de Contactos</h2>
+            
+            <div class="database-controls">
+                <button onclick="window.print()" class="constancia-btn">Imprimir Base de Datos</button>
+                <button onclick="ocultarBaseDatos()" class="constancia-btn">Volver al Formulario</button>
+            </div>
+            
+            <table class="database-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Documento</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Indicadores</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody id="database-body">
+                    <!-- Los datos se cargarán dinámicamente con JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <!-- Pie de página -->
+    <footer class="footer">
+        <div class="footer-section">
+            <img src="logo_1.png" alt="Logo Buffet" class="footer-logo">
+            <p class="footer-description">Ofrecemos los mejores servicios de catering para tus eventos especiales, con calidad y sabor inigualables.</p>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-section footer-contact">
+            <h3 class="footer-title">Contacto</h3>
+            <p><i class="fas fa-envelope"></i>Sanbuenaventura023@gmail.com</p>
+            <p><i class="fas fa-phone"></i>4671-5665</p>
+            <p><i class="fas fa-map-marker-alt"></i>3ra avenida 1-83, zona 1 Boca del Monte</p>
+            <p><i class="fas fa-clock"></i> Lun-Vie: 9:00 AM - 6:00 PM</p>
+        </div>
+        
+        <div class="footer-section footer-info">
+            <h3 class="footer-title">Información</h3>
+           <p><i class="fas fa-users"></i> Creador: Andrea Rivas </p>
+            <p><i class="fas fa-paint-brush"></i> Diseñador: Kate Reynoso</p>
+          <p><i class="fas fa-graduation-cap"></i> Grado: C5- G5 </p>
+            <p><i class="fas fa-school"></i> Colegio Lehnsen</p>
+        </div>
+        
+        <div class="credits">
+            <p>&copy; 2023 Servicios de Catering - Buffet. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Base de datos simulada (almacenada en localStorage del navegador)
+        let database = JSON.parse(localStorage.getItem('contactosDatabase')) || [];
+        
+        // Función para generar número de referencia único
+        function generarNumeroReferencia() {
+            const ahora = new Date();
+            const año = ahora.getFullYear().toString().substr(-2);
+            const mes = (ahora.getMonth() + 1).toString().padStart(2, '0');
+            const dia = ahora.getDate().toString().padStart(2, '0');
+            const horas = ahora.getHours().toString().padStart(2, '0');
+            const minutos = ahora.getMinutes().toString().padStart(2, '0');
+            const segundos = ahora.getSeconds().toString().padStart(2, '0');
+            
+            return `REF-${año}${mes}${dia}-${horas}${minutos}${segundos}`;
+        }
+        
+        // Función para formatear fecha en formato legible
+        function formatearFecha(fecha) {
+            const opciones = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            return fecha.toLocaleDateString('es-ES', opciones);
+        }
+        
+        // Función para mostrar la constancia con los datos del formulario
+        function mostrarConstancia(datos) {
+            // Generar número de referencia
+            const numeroRef = generarNumeroReferencia();
+            document.getElementById('ref-number').textContent = numeroRef;
+            
+            // Establecer fecha y hora actual
+            const ahora = new Date();
+            document.getElementById('fecha-envio').textContent = formatearFecha(ahora);
+            
+            // Llenar datos del formulario en la constancia
+            document.getElementById('constancia-nombre').textContent = datos.nombre;
+            document.getElementById('constancia-documento').textContent = datos.documento;
+            document.getElementById('constancia-email').textContent = datos.email;
+            document.getElementById('constancia-telefono').textContent = datos.telefono;
+            
+            // Procesar indicadores seleccionados
+            const indicadoresTexto = Array.from(datos.indicos)
+                .map(opcion => {
+                    const texto = opcion.text;
+                    return `• ${texto}`;
+                })
+                .join('<br>');
+            document.getElementById('constancia-indicadores').innerHTML = indicadoresTexto;
+            
+            // Mostrar mensaje
+            document.getElementById('constancia-mensaje').textContent = datos.mensaje;
+            
+            // Ocultar formulario y mostrar constancia
+            document.querySelector('.form-container').style.display = 'none';
+            document.getElementById('constancia').style.display = 'block';
+            
+            // Desplazar hacia la constancia
+            document.getElementById('constancia').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Función para ocultar la constancia y volver al formulario
+        function ocultarConstancia() {
+            document.getElementById('constancia').style.display = 'none';
+            document.querySelector('.form-container').style.display = 'block';
+            document.getElementById('contact-form').reset();
+            
+            // Desplazar hacia el formulario
+            document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Función para mostrar la base de datos (ahora deshabilitada según solicitud)
+        function verBaseDatos() {
+            // Esta función ha sido deshabilitada según solicitud
+            // La base de datos ya no es accesible para el usuario
+            alert("El acceso a la base de datos no está disponible.");
+        }
+        
+        // Función para ocultar la base de datos
+        function ocultarBaseDatos() {
+            document.getElementById('database').style.display = 'none';
+            document.querySelector('.form-container').style.display = 'block';
+            
+            // Desplazar hacia el formulario
+            document.querySelector('.form-container').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Manejo del envío del formulario cuando el DOM está completamente cargado
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('contact-form');
+            const statusMessage = document.getElementById('status-message');
+            
+            // Event listener para el envío del formulario
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                const requiredFields = form.querySelectorAll('[required]');
+                
+                // Validar campos obligatorios
+                requiredFields.forEach(field => {
+                    if (!field.value.trim()) {
+                        isValid = false;
+                        field.style.borderColor = '#e74c3c';
+                    } else {
+                        field.style.borderColor = '#e3ab7d';
+                    }
+                });
+                
+                // Validar formato de email
+                const emailField = document.getElementById('email');
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(emailField.value.trim())) {
+                    isValid = false;
+                    emailField.style.borderColor = '#e74c3c';
+                }
+                
+                // Mostrar mensaje de error si la validación falla
+                if (!isValid) {
+                    statusMessage.textContent = 'Por favor, completa todos los campos obligatorios correctamente.';
+                    statusMessage.className = 'status-message error';
+                    return;
+                }
+                
+                // Obtener los indicadores seleccionados
+                const indicosSelect = document.getElementById('indicos');
+                const indicosSeleccionados = Array.from(indicosSelect.selectedOptions);
+                
+                // Preparar datos para la constancia
+                const formData = {
+                    nombre: document.getElementById('nombre').value,
+                    documento: document.getElementById('documento').value,
+                    email: document.getElementById('email').value,
+                    telefono: document.getElementById('telefono').value,
+                    indicos: indicosSeleccionados,
+                    mensaje: document.getElementById('mensaje').value
+                };
+                
+                // Guardar en la base de datos (localStorage)
+                const ahora = new Date();
+                database.push({
+                    ...formData,
+                    indicadores: indicosSeleccionados.map(opcion => opcion.text),
+                    fecha: formatearFecha(ahora)
+                });
+                
+                // Guardar en localStorage
+                localStorage.setItem('contactosDatabase', JSON.stringify(database));
+                
+                // Simular envío al servidor
+                statusMessage.textContent = 'Enviando mensaje...';
+                statusMessage.className = 'status-message';
+                
+                // Simular retraso en el envío
+                setTimeout(() => {
+                    // Simular respuesta exitosa del servidor
+                    statusMessage.textContent = '¡Mensaje enviado con éxito!';
+                    statusMessage.className = 'status-message success';
+                    
+                    // Mostrar constancia
+                    mostrarConstancia(formData);
+                    
+                    // En un caso real, aquí se enviaría el correo electrónico
+                    // sendEmail(formData);
+                    
+                }, 1500);
+            });
+        });
+        
+        // Función para enviar correo (simulada)
+        function sendEmail(formData) {
+            // En un caso real, aquí se conectaría con un servidor para enviar el correo
+            console.log('Simulación de envío de correo con los datos:', formData);
+        }
+    </script>
+</body>
+</html>

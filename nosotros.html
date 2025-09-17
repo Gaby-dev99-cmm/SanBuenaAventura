@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Niceo - Nosotros</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ESTILOS GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: #fff7f0;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-content {
+            flex: 1;
+        }
+        
+        /* BARRA DE NAVEGACIÓN */
+        .navbar {
+            background: linear-gradient(to right, #a85e17, #c47a3a);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 75px; /* Logo más grande */
+            margin-right: 40px;
+            transition: transform 0.3s ease;
+            filter: brightness(0) invert(1); /* Logo en blanco */
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 8px 5px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #ffd8ab;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #ffd8ab;
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        /* ENCABEZADO */
+        .header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://i.pinimg.com/1200x/0b/c0/72/0bc072db006450d694f5291dd61e98b6.jpg') center/cover no-repeat;
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            color: white;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            letter-spacing: 2px;
+            font-family: 'Poppins', sans-serif; /* Cambiado a Poppins */
+            font-weight: 700;
+        }
+        
+        /* CONTENIDO NOSOTROS */
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+        
+        .about-section {
+            margin-bottom: 60px;
+        }
+        
+        .about-section h2 {
+            color: #a85e17;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #e3ab7d;
+            font-family: 'Poppins', sans-serif; /* Cambiado a Poppins */
+            font-weight: 600;
+        }
+        
+        .about-section p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            text-align: justify;
+            text-justify: inter-word;
+        }
+        
+        .divider {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, transparent, #e3ab7d, transparent);
+            margin: 50px 0;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .value-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid #a85e17;
+        }
+        
+        .value-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .value-card h3 {
+            color: #a85e17;
+            font-size: 1.6rem;
+            margin: 15px 0;
+            font-family: 'Poppins', sans-serif; /* Cambiado a Poppins */
+            font-weight: 6 00;
+        }
+        
+        /* SECCIONES CON IMÁGENES - IMÁGENES MÁS PEQUEÑAS Y ELEGANTES */
+        .section-with-image {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        .section-content {
+            flex: 1;
+        }
+        
+        /* Imágenes más pequeñas y elegantes */
+        .section-image-right {
+            width: 35%;
+            max-width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            transition: all 0.4s ease;
+            border: 5px solid white;
+            transform: perspective(1000px) rotateY(5deg);
+        }
+        
+        .section-image-right:hover {
+            transform: perspective(1000px) rotateY(0) scale(1.03);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.2);
+        }
+        
+        /* Imágenes de valores más pequeñas y estilizadas */
+        .value-image {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            display: block;
+            border: 3px solid #e3ab7d;
+            padding: 5px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .value-image:hover {
+            transform: scale(1.1) rotate(5deg);
+            border-color: #a85e17;
+        }
+        
+        /* Galería de imágenes decorativas - Mismo tamaño */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 40px 0;
+        }
+        
+        .gallery-img {
+            width: 100%;
+            height: 220px; /* Altura fija para mismo tamaño */
+            object-fit: cover; /* Asegura que las imágenes mantengan proporción */
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            filter: brightness(0.9);
+        }
+        
+        .gallery-img:hover {
+            transform: scale(1.05);
+            filter: brightness(1);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* PIE DE PÁGINA MEJORADO */
+        .footer {
+            background: linear-gradient(to right, #8a4d15, #a85e17);
+            color: white;
+            padding: 50px 5% 30px;
+            margin-top: 80px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-title {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif; /* Cambiado a Poppins */
+        }
+
+        .footer-title:after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: rgba(255,255,255,0.7);
+            bottom: 0;
+            left: 0;
+            border-radius: 2px;
+        }
+
+        .footer-logo {
+            height: 85px; /* Logo más grande en footer */
+            transition: transform 0.4s ease;
+            filter: brightness(0) invert(1); /* Logo en blanco */
+            margin-bottom: 15px;
+        }
+
+        .footer-logo:hover {
+            transform: scale(1.08);
+            opacity: 0.9;
+        }
+
+        .footer-contact p, .footer-info p {
+            margin-bottom: 15px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-contact p i, .footer-info p i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            min-width: 25px;
+            text-align: center;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            background: rgba(255,255,255,0.1);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .credits {
+            width: 100%;
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .footer-description {
+            margin: 10px 0 15px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            opacity: 0.9;
+            max-width: 300px;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .about-section h2 {
+                font-size: 1.9rem;
+            }
+            
+            .section-with-image {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .section-image-right {
+                width: 65%;
+                max-width: 280px;
+                transform: none;
+                margin: 20px auto;
+            }
+            
+            .image-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-img {
+                height: 200px; /* Ajuste responsive para galería */
+            }
+            
+            .value-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                padding: 15px;
+            }
+            
+            .logo {
+                margin: 0 0 15px 0;
+                height: 65px; /* Ajuste responsive para logo */
+            }
+            
+            .nav-links {
+                width: 100%;
+                justify-content: space-around;
+            }
+            
+            .nav-links li {
+                margin: 0 5px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+                padding: 0 15px;
+            }
+            
+            .image-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-img {
+                height: 250px; /* Ajuste responsive para galería */
+            }
+            
+            .footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 30px 20px;
+                gap: 30px;
+            }
+            
+            .footer-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-contact p, .footer-info p {
+                justify-content: center;
+            }
+
+            .footer-description {
+                max-width: 100%;
+                margin: 15px auto;
+            }
+            
+            .footer-logo {
+                height: 70px; /* Ajuste responsive para logo footer */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+        <!-- BARRA DE NAVEGACIÓN -->
+        <nav class="navbar">
+            <div class="logo-container">
+                <img src="logo_2.png" alt="Logo Niceo" class="logo">
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="nosotros.html">Nosotros</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="menu.html">Menú</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+        
+        <!-- ENCABEZADO -->
+        <div class="header">
+            <h1>CONOCE NUESTRA HISTORIA</h1>
+        </div>
+        
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="about-container">
+            <section class="about-section">
+                <h2>Nuestra historia</h2>
+                <p>Todo comienza con un momento especial al llevar a nuestros hijos a un evento familiar. Al participar en estas celebraciones, nos dimos cuenta de la importancia de compartir momentos especiales alrededor de una buena comida.</p>
+                <p>Con determinación y el apoyo de nuestra familia, enfrentamos diversos desafíos para materializar nuestro sueño. Convertimos nuestra pasión por la gastronomía en una realidad, creando experiencias culinarias memorables.</p>
+                <p>Hoy en día, nos enorgullece haber creado un espacio donde las tradiciones culinarias se fusionan con la innovación, siempre con el objetivo de superar las expectativas de nuestros clientes y crear momentos inolvidables.</p>
+                
+                <!-- Galería de imágenes pequeñas - Ahora todas del mismo tamaño -->
+                <div class="image-gallery">
+                    <img src="nosotros1.jpeg" alt="Nuestro equipo" class="gallery-img">
+                    <img src="nosotros2.jpeg" alt="Platos especiales" class="gallery-img">
+                    <img src="nosotros3.jpeg" alt="Ambiente acogedor" class="gallery-img">
+                </div>
+            </section>
+            
+            <section class="about-section">
+                <h2>Nuestra Visión</h2>
+                <div class="section-with-image">
+                    <div class="section-content">
+                        <p>Asumimos cada compromiso con seriedad profesional: cumplimos plazos, mantenemos los más altos estándares de higiene y seguridad alimentaria, y nos adaptamos a tus necesidades específicas.</p>
+                        <p>Buscamos ser reconocidos como referentes en la industria gastronómica, destacando por nuestra innovación, calidad y servicio excepcional.</p>
+                    </div>
+                    <!-- Imagen más pequeña y elegante -->
+                    <img src="vivion.jpeg" alt="Nuestra visión" class="section-image-right">
+                </div>
+            </section>
+            
+            <hr class="divider">
+            
+            <section class="about-section">
+                <h2>Nuestra Misión</h2>
+                <div class="section-with-image">
+                    <div class="section-content">
+                        <p>Nuestra misión es crear experiencias gastronómicas excepcionales que superen las expectativas de nuestros clientes. Combinamos ingredientes de la más alta calidad con técnicas culinarias innovadoras.</p>
+                        <p>Nos comprometemos a ofrecer un servicio personalizado, adaptándonos a las necesidades y preferencias de cada cliente, ya sea para eventos corporativos, celebraciones familiares o ocasiones especiales.</p>
+                    </div>
+                    <!-- Imagen más pequeña y elegante -->
+                    <img src="vivion2.jpeg" alt="Nuestra misión" class="section-image-right">
+                </div>
+            </section>
+            
+            <hr class="divider">
+            
+            <section class="about-section">
+                <h2>Nuestros Valores</h2>
+                <div class="values-grid">
+                    <div class="value-card">
+                        <!-- Imagen de valor más pequeña -->
+                        <img src="patrones 03.png" alt="Honestidad" class="value-image">
+                        <h3>Honestidad</h3>
+                        <p>Actuamos con transparencia y ética en todas nuestras relaciones, manteniendo siempre una comunicación clara con nuestros clientes.</p>
+                    </div>
+                    <div class="value-card">
+                        <!-- Imagen de valor más pequeña -->
+                        <img src="patrones 05.png" alt="Calidad" class="value-image">
+                        <h3>Calidad</h3>
+                        <p>Buscamos la excelencia en cada servicio que ofrecemos, desde la selección de ingredientes hasta la presentación final.</p>
+                    </div>
+                    <div class="value-card">
+                        <!-- Imagen de valor más pequeña -->
+                        <img src="patrones 04.png" alt="Responsabilidad" class="value-image">
+                        <h3>Responsabilidad</h3>
+                        <p>Cumplimos nuestros compromisos con profesionalismo y puntualidad, asegurando la satisfacción total de nuestros clientes.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+    
+    <!-- PIE DE PÁGINA MEJORADO -->
+    <footer class="footer">
+        <div class="footer-section">
+            <img src="logo_1.png" alt="Logo Niceo" class="footer-logo">
+            <p class="footer-description">Ofrecemos los mejores servicios de catering para tus eventos especiales, con calidad y sabor inigualables.</p>
+            <div class="social-icons">
+                <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://www.instagram.com/sanbuena.salon?igsh=M2szcWJtZGkweGx6" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        
+        <div class="footer-section footer-contact">
+            <h3 class="footer-title">Contacto</h3>
+            <p><i class="fas fa-envelope"></i> Sanbuenaventura023@gmail.com</p>
+            <p><i class="fas fa-phone"></i>  4671-5665</p>
+            <p><i class="fas fa-map-marker-alt"></i> 3ra avenida 1-83, zona 1 Boca del Monte</p>
+            <p><i class="fas fa-clock"></i> Lun-Vie: 9:00 AM - 6:00 PM</p>
+        </div>
+        
+        <div class="footer-section footer-info">
+            <h3 class="footer-title">Información</h3>
+            <p><i class="fas fa-users"></i> Creador: Andrea Rivas </p>
+            <p><i class="fas fa-paint-brush"></i> Diseñador: Kate Reynoso </p>
+            <p><i class="fas fa-graduation-cap"></i> Grado: C5- G5 </p>
+            <p><i class="fas fa-school"></i> Colegio Lehnsen</p>
+        </div>
+        
+        <div class="credits">
+            <p>&copy; 2023 Servicios de Catering - Buffet. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
